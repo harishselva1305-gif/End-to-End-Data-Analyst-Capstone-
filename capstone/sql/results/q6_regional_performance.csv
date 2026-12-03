@@ -1,0 +1,5 @@
+region,buyers,revenue,revenue_per_buyer,margin_pct,revenue_share_pct
+West,1345,1676460.0,1246.0,29.1,32.8
+South,1269,1528563.0,1205.0,29.1,29.9
+North,942,1168751.0,1241.0,29.5,22.9
+East,590,740809.0,1256.0,29.4,14.5

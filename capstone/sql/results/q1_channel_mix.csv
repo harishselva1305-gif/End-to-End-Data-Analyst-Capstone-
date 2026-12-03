@@ -1,0 +1,13 @@
+year,sales_channel,revenue,share_pct,margin_pct
+2023,Online,504679.0,47.6,29.2
+2023,Retail Store,267961.0,25.3,30.6
+2023,Mobile App,195843.0,18.5,29.1
+2023,Marketplace,91887.0,8.7,28.8
+2024,Online,1159396.0,54.2,29.0
+2024,Mobile App,453610.0,21.2,28.8
+2024,Retail Store,380290.0,17.8,31.1
+2024,Marketplace,146621.0,6.9,28.2
+2025,Online,1143552.0,59.7,28.7
+2025,Mobile App,423091.0,22.1,28.7
+2025,Retail Store,218451.0,11.4,31.3
+2025,Marketplace,129203.0,6.7,28.3

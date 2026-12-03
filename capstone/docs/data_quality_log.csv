@@ -1,0 +1,24 @@
+check_id,table,issue,rows_affected,action
+DQ01,customers,Duplicate customer_id rows,60,Dropped duplicates (kept first)
+DQ02,customers,signup_date in DD-MM-YYYY instead of ISO,200,Parsed both formats to DATE
+DQ03,customers,Inconsistent region case/whitespace,480,Trimmed and title-cased
+DQ04,customers,Gender coded inconsistently (F/M/female/'male '),3178,Standardised to Female/Male/Other
+DQ05,customers,Impossible ages (999),12,Set to NULL (age_group = 'Unknown')
+DQ06,customers,Missing age,150,Left NULL; age_group = 'Unknown' (no imputation to avoid bias)
+DQ07,products,Category case inconsistent (e.g. ELECTRONICS),3,Title-cased
+DQ08,products,Missing unit_cost,2,Imputed with category median margin
+DQ09,orders,Duplicate order rows,85,Dropped duplicates
+DQ10,orders,order_date in DD-MM-YYYY,1154,Parsed both formats
+DQ11,orders,sales_channel case/whitespace variants,2231,Trimmed and title-cased
+DQ12,orders,order_status lower-case variants,1117,Title-cased
+DQ13,orders,Orders referencing unknown customer_id (C99999),18,Quarantined (excluded from analysis)
+DQ14,order_items,Zero/negative quantity,37,Quarantined
+DQ15,order_items,Bulk-entry outlier quantity (>50),8,Quarantined
+DQ16,order_items,Missing unit_price,30,Filled with product list price
+DQ17,order_items,Items whose order was removed,34,Dropped (referential integrity)
+DQ18,support_tickets,created_date in DD-MM-YYYY,164,Parsed both formats
+DQ19,support_tickets,CSAT outside 1-5 (0/6/9),20,Set to NULL
+DQ20,support_tickets,Negative resolution_hours,10,Set to NULL
+DQ21,support_tickets,Tickets whose order was removed,5,Dropped
+DQ22,campaigns,budget/spend stored as text with $ and commas,60,Converted to numeric
+DQ23,fact_order_items,Rows in final fact table,54544,Loaded to analytical model

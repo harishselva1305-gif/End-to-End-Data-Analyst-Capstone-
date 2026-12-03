@@ -1,0 +1,10 @@
+check_name,violations
+orders without customer,0
+items without order,0
+items without product,0
+orders dated before customer signup,0
+non-positive quantity or price,0
+discount outside 0-50%,0
+CSAT outside 1-5,0
+campaign end before start,0
+duplicate order ids,0

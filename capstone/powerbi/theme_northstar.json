@@ -1,0 +1,12 @@
+{
+  "name": "NorthStar Executive",
+  "dataColors": ["#1F4E79", "#2E86AB", "#F18F01", "#C73E1D", "#6B9080", "#8E7DBE", "#A9B4C2", "#3D405B"],
+  "background": "#FFFFFF", "foreground": "#1B2A3A", "tableAccent": "#1F4E79",
+  "good": "#2E8B57", "neutral": "#F18F01", "bad": "#C73E1D",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1B2A3A"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#4A5A6A"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1F4E79"}
+  },
+  "visualStyles": {"*": {"*": {"border": [{"show": false}], "title": [{"fontColor": {"solid": {"color": "#1B2A3A"}}}]}}}
+}

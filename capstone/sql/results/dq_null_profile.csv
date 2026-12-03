@@ -1,0 +1,5 @@
+col,nulls,total
+dim_customer.age,162,5000
+fact_support_tickets.csat_score,132,4104
+fact_support_tickets.resolution_hours,122,4104
+orders.campaign_id (expected: not attributed),22591,28844

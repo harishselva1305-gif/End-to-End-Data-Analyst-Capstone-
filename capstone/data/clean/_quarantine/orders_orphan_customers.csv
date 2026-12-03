@@ -1,0 +1,19 @@
+order_id,customer_id,order_date,sales_channel,campaign_id,discount_pct,order_status,payment_method
+O014739,C99999,2024-10-10,Online,,0.05,Completed,COD
+O017794,C99999,2024-12-14,Online,,0.1,Completed,Card
+O015189,C99999,2024-10-21,Online,,0.1,Returned,Card
+O012215,C99999,2024-08-01,Mobile App,,0.0,Completed,UPI
+O011798,C99999,2024-07-19,Mobile App,CMP016,0.1,Completed,Card
+O023671,C99999,2025-06-09,Online,,0.0,Completed,UPI
+O001884,C99999,2023-07-09,Mobile App,,0.0,Completed,Card
+O004302,C99999,2023-11-06,Online,,0.0,Completed,Card
+O025662,C99999,2025-08-14,Online,CMP022,0.05,Completed,UPI
+O015106,C99999,2024-10-19,Retail Store,,0.0,Completed,Wallet
+O010479,C99999,2024-06-08,Retail Store,,0.0,Completed,Wallet
+O006445,C99999,2024-01-14,Online,CMP019,0.05,Completed,Card
+O003217,C99999,2023-09-21,Online,,0.0,Completed,Card
+O001915,C99999,2023-07-11,Online,,0.1,Completed,Card
+O021486,C99999,2025-03-31,Online,CMP025,0.1,Completed,Card
+O022590,C99999,2025-05-05,Online,,0.0,Completed,Card
+O027165,C99999,2025-10-01,Mobile App,,0.0,Completed,UPI
+O001196,C99999,2023-05-21,Mobile App,,0.0,Completed,UPI

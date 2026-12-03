@@ -1,0 +1,19 @@
+category,product_name,revenue,profit,rank_in_category
+Beauty,Makeup Item 1,46194.0,28083.0,1
+Beauty,Skincare Item 1,51892.0,23987.0,2
+Beauty,Haircare Item 3,37245.0,22660.0,3
+Electronics,Laptops Item 3,753682.0,169070.0,1
+Electronics,Accessories Item 3,458741.0,70851.0,2
+Electronics,Phones Item 2,234938.0,47521.0,3
+Fashion,Women Item 3,186564.0,85521.0,1
+Fashion,Women Item 1,143292.0,62573.0,2
+Fashion,Footwear Item 1,71384.0,38398.0,3
+Home & Kitchen,Appliances Item 2,130761.0,52420.0,1
+Home & Kitchen,Decor Item 1,134178.0,39728.0,2
+Home & Kitchen,Storage Item 2,68432.0,24817.0,3
+Office,Stationery Item 2,191976.0,64094.0,1
+Office,Stationery Item 1,124944.0,33519.0,2
+Office,Stationery Item 3,56036.0,21325.0,3
+Sports,Outdoor Item 3,281353.0,108438.0,1
+Sports,Team Sports Item 3,155286.0,61311.0,2
+Sports,Team Sports Item 2,127251.0,52168.0,3

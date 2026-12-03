@@ -1,0 +1,5 @@
+resolution_band,tickets,avg_csat,pct_dissatisfied
+1) <12h,1068,4.36,1.0
+2) 12-24h,1204,4.02,3.8
+3) 24-48h,1059,3.41,15.2
+4) 48h+,631,1.99,71.0

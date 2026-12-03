@@ -1,0 +1,6 @@
+ticket_category,tickets,avg_resolution_hrs,avg_csat,pct_dissatisfied
+Delivery,1251,34.1,3.53,19.1
+Product Defect,938,25.2,3.43,19.6
+Returns,782,26.8,3.79,13.2
+Billing,655,25.3,3.77,14.4
+How-To,478,26.0,3.79,14.4

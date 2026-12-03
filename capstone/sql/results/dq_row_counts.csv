@@ -1,0 +1,7 @@
+tbl,n
+dim_customer,5000
+dim_product,69
+dim_campaign,30
+orders,28844
+fact_order_items,54544
+fact_support_tickets,4104

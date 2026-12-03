@@ -1,0 +1,73 @@
+// 02_dax_measures.dax  -- create a table "_Measures" (Enter Data, one blank column) and add each measure below.
+// Revenue is recognised only on Completed orders (is_revenue = 1).
+
+// ===== CORE KPIs ==========================================================
+Net Revenue   = CALCULATE ( SUM ( fact_order_items[net_revenue] ), fact_order_items[is_revenue] = 1 )
+Profit        = CALCULATE ( SUM ( fact_order_items[profit] ),      fact_order_items[is_revenue] = 1 )
+Gross Revenue = CALCULATE ( SUM ( fact_order_items[gross_revenue] ), fact_order_items[is_revenue] = 1 )
+Orders        = CALCULATE ( DISTINCTCOUNT ( fact_order_items[order_id] ), fact_order_items[is_revenue] = 1 )
+Active Customers = CALCULATE ( DISTINCTCOUNT ( fact_order_items[customer_id] ), fact_order_items[is_revenue] = 1 )
+Units Sold    = CALCULATE ( SUM ( fact_order_items[quantity] ), fact_order_items[is_revenue] = 1 )
+Margin %      = DIVIDE ( [Profit], [Net Revenue] )
+AOV           = DIVIDE ( [Net Revenue], [Orders] )
+Orders per Customer = DIVIDE ( [Orders], [Active Customers] )
+Discount Given = [Gross Revenue] - [Net Revenue]
+Discount % of Gross = DIVIDE ( [Discount Given], [Gross Revenue] )
+
+// ===== RETURNS =============================================================
+Return Rate % =
+DIVIDE (
+    CALCULATE ( DISTINCTCOUNT ( orders[order_id] ), orders[order_status] = "Returned" ),
+    CALCULATE ( DISTINCTCOUNT ( orders[order_id] ), orders[order_status] IN { "Completed", "Returned" } )
+)
+
+// ===== TIME INTELLIGENCE (mark dim_date as Date table on full_date) ========
+Net Revenue PY   = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[full_date] ) )
+Revenue YoY %    = DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+Net Revenue PM   = CALCULATE ( [Net Revenue], DATEADD ( dim_date[full_date], -1, MONTH ) )
+Revenue MoM %    = DIVIDE ( [Net Revenue] - [Net Revenue PM], [Net Revenue PM] )
+Net Revenue YTD  = TOTALYTD ( [Net Revenue], dim_date[full_date] )
+Net Revenue 3M Avg =
+AVERAGEX ( DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -3, MONTH ),
+           CALCULATE ( [Net Revenue] ) )
+Profit YoY % = DIVIDE ( [Profit] - CALCULATE ( [Profit], SAMEPERIODLASTYEAR ( dim_date[full_date] ) ),
+                        CALCULATE ( [Profit], SAMEPERIODLASTYEAR ( dim_date[full_date] ) ) )
+
+// ===== CUSTOMER / RFM ======================================================
+Customers (all) = DISTINCTCOUNT ( dim_customer[customer_id] )
+Repeat Customers = CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_id] ), dim_customer[frequency] >= 2 )
+Repeat Rate % = DIVIDE ( [Repeat Customers], CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_id] ), dim_customer[frequency] >= 1 ) )
+Revenue per Customer = DIVIDE ( [Net Revenue], [Active Customers] )
+Revenue Share % of Segment =
+DIVIDE ( [Net Revenue], CALCULATE ( [Net Revenue], ALLSELECTED ( dim_customer[rfm_segment] ) ) )
+At-Risk Revenue at Stake =
+CALCULATE ( SUM ( dim_customer[monetary] ), dim_customer[rfm_segment] = "At Risk" )
+New Customers =
+CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_id] ), USERELATIONSHIP ( dim_customer[signup_date], dim_date[full_date] ) )   // needs inactive rel. signup_date -> dim_date[full_date]
+
+// ===== MARKETING ===========================================================
+Campaign Spend    = SUM ( dim_campaign[spend] )
+Attributed Revenue = CALCULATE ( [Net Revenue], NOT ISBLANK ( fact_order_items[campaign_id] ) )
+Attributed Profit  = CALCULATE ( [Profit],      NOT ISBLANK ( fact_order_items[campaign_id] ) )
+ROAS = DIVIDE ( [Attributed Revenue], [Campaign Spend] )
+Marketing ROI = DIVIDE ( [Attributed Profit] - [Campaign Spend], [Campaign Spend] )
+Cost per Order = DIVIDE ( [Campaign Spend], CALCULATE ( [Orders], NOT ISBLANK ( fact_order_items[campaign_id] ) ) )
+CTR % = DIVIDE ( SUM ( dim_campaign[clicks] ), SUM ( dim_campaign[impressions] ) )
+
+// ===== SUPPORT =============================================================
+Tickets = COUNTROWS ( fact_support_tickets )
+Avg Resolution Hours = AVERAGE ( fact_support_tickets[resolution_hours] )
+Avg CSAT = AVERAGE ( fact_support_tickets[csat_score] )
+% Dissatisfied = DIVIDE ( CALCULATE ( COUNTROWS ( fact_support_tickets ), fact_support_tickets[csat_score] <= 2 ),
+                          CALCULATE ( COUNTROWS ( fact_support_tickets ), NOT ISBLANK ( fact_support_tickets[csat_score] ) ) )
+Tickets per 100 Orders = DIVIDE ( [Tickets], [Orders] ) * 100
+
+// ===== DYNAMIC TITLES / FORMATTING =========================================
+Revenue Title = "Net revenue " & FORMAT ( [Net Revenue], "$#,0" ) & "  |  YoY " & FORMAT ( [Revenue YoY %], "+0.0%;-0.0%" )
+KPI Color = IF ( [Revenue YoY %] >= 0, "#2E8B57", "#C73E1D" )   // use in Conditional formatting > Field value
+ROI Flag = IF ( [Marketing ROI] > 0.5, "Scale", IF ( [Marketing ROI] >= -0.1, "Hold", "Cut / Fix" ) )
+
+// ===== DYNAMIC METRIC SWITCH (field parameter pattern) =====================
+// Create a disconnected table  Metric Selector  with rows: Net Revenue, Profit, Orders. Then:
+Selected Metric =
+SWITCH ( SELECTEDVALUE ( 'Metric Selector'[Metric] ), "Net Revenue", [Net Revenue], "Profit", [Profit], "Orders", [Orders], [Net Revenue] )

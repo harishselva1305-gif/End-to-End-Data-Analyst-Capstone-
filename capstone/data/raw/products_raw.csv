@@ -1,0 +1,70 @@
+product_id,product_name,category,sub_category,unit_cost,unit_price
+P001,Phones Item 1,Electronics,Phones,162.14,206.45
+P002,Phones Item 2,Electronics,Phones,192.42,252.31
+P003,Phones Item 3,Electronics,Phones,55.22,74.81
+P004,Laptops Item 1,Electronics,Laptops,143.92,190.66
+P005,Laptops Item 2,Electronics,Laptops,140.12,178.64
+P006,Laptops Item 3,Electronics,Laptops,198.51,267.38
+P007,Audio Item 1,Electronics,Audio,139.37,185.43
+P008,Audio Item 2,Electronics,Audio,178.61,222.15
+P009,Audio Item 3,Electronics,Audio,173.9,212.49
+P010,Wearables Item 1,Electronics,Wearables,205.37,267.27
+P011,Wearables Item 2,Electronics,Wearables,131.31,165.63
+P012,Wearables Item 3,Electronics,Wearables,232.59,312.03
+P013,Cameras Item 1,Electronics,Cameras,119.77,148.44
+P014,Cameras Item 2,Electronics,Cameras,187.58,228.72
+P015,Cameras Item 3,Electronics,Cameras,165.57,216.74
+P016,Accessories Item 1,Electronics,Accessories,348.65,471.87
+P017,Accessories Item 2,Electronics,Accessories,113.12,142.94
+P018,Accessories Item 3,Electronics,Accessories,191.74,237.5
+P019,Cookware Item 1,Home & Kitchen,Cookware,35.55,57.0
+P020,Cookware Item 2,Home & Kitchen,Cookware,24.6,41.4
+P021,Cookware Item 3,Home & Kitchen,Cookware,47.74,83.83
+P022,Appliances Item 1,Home & Kitchen,Appliances,22.97,35.42
+P023,Appliances Item 2,Home & Kitchen,Appliances,25.51,44.47
+P024,Appliances Item 3,Home & Kitchen,Appliances,41.24,63.23
+P025,Decor Item 1,Home & Kitchen,Decor,59.93,88.81
+P026,Decor Item 2,Home & Kitchen,Decor,56.59,81.44
+P027,Decor Item 3,Home & Kitchen,Decor,40.66,68.34
+P028,Storage Item 1,Home & Kitchen,Storage,17.98,31.14
+P029,Storage Item 2,home & kitchen,Storage,29.59,48.55
+P030,Storage Item 3,Home & Kitchen,Storage,35.97,53.01
+P031,Men Item 1,Fashion,Men,15.42,30.48
+P032,Men Item 2,Fashion,Men,9.43,21.1
+P033,Men Item 3,Fashion,Men,,48.42
+P034,Women Item 1,Fashion,Women,33.41,61.97
+P035,Women Item 2,Fashion,Women,19.72,38.46
+P036,Women Item 3,Fashion,Women,34.31,66.2
+P037,Kids Item 1,Fashion,Kids,14.02,25.35
+P038,Kids Item 2,Fashion,Kids,16.18,29.75
+P039,Kids Item 3,Fashion,Kids,22.44,47.98
+P040,Footwear Item 1,Fashion,Footwear,16.46,37.13
+P041,Footwear Item 2,Fashion,Footwear,,59.63
+P042,Footwear Item 3,Fashion,Footwear,31.32,55.27
+P043,Skincare Item 1,Beauty,Skincare,12.25,23.78
+P044,Skincare Item 2,Beauty,Skincare,7.01,16.35
+P045,Skincare Item 3,Beauty,Skincare,9.52,22.67
+P046,Makeup Item 1,Beauty,Makeup,13.02,34.76
+P047,Makeup Item 2,Beauty,Makeup,16.91,37.77
+P048,Makeup Item 3,Beauty,Makeup,9.02,23.14
+P049,Haircare Item 1,Beauty,Haircare,6.76,13.1
+P050,Haircare Item 2,Beauty,Haircare,4.83,15.44
+P051,Haircare Item 3,Beauty,Haircare,12.53,33.52
+P052,Fitness Item 1,Sports,Fitness,31.0,59.05
+P053,Fitness Item 2,Sports,Fitness,33.71,59.63
+P054,Fitness Item 3,sports,Fitness,29.27,45.99
+P055,Outdoor Item 1,Sports,Outdoor,24.45,45.65
+P056,Outdoor Item 2,Sports,Outdoor,66.17,102.17
+P057,Outdoor Item 3,Sports,Outdoor,49.99,85.11
+P058,Team Sports Item 1,Sports,Team Sports,29.09,53.58
+P059,Team Sports Item 2,Sports,Team Sports,40.85,72.31
+P060,Team Sports Item 3,Sports,Team Sports,45.05,77.73
+P061,Furniture Item 1,Office,Furniture,51.73,82.24
+P062,Furniture Item 2,Office,Furniture,16.7,25.24
+P063,Furniture Item 3,Office,Furniture,28.74,44.16
+P064,Stationery Item 1,Office,Stationery,40.76,58.25
+P065,Stationery Item 2,Office,Stationery,49.28,77.27
+P066,Stationery Item 3,OFFICE,Stationery,17.71,29.99
+P067,Tech Supplies Item 1,Office,Tech Supplies,22.53,33.56
+P068,Tech Supplies Item 2,Office,Tech Supplies,38.16,53.23
+P069,Tech Supplies Item 3,Office,Tech Supplies,13.47,20.64
